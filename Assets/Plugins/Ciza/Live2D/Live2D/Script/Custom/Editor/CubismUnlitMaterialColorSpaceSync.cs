@@ -52,7 +52,7 @@ namespace Live2D.Cubism.Editor
 		/// <summary>
 		/// Forces material synchronization from the Unity menu.
 		/// </summary>
-		[MenuItem("Live2D/Cubism/Sync Unlit Materials For Color Space")]
+		[MenuItem("Live2D/Ciza/Sync Unlit Materials For Color Space")]
 		public static void ForceSync()
 		{
 			LastColorSpace = PlayerSettings.colorSpace;
