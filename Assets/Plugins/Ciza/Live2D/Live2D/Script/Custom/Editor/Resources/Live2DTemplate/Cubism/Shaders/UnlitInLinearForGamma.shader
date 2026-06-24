@@ -13,6 +13,7 @@ Shader "Live2D Cubism/Unlit In Linear For Gamma"
         // Texture and model opacity settings.
         [PerRendererData] _MainTex("Main Texture", 2D) = "white" {}
         [PerRendererData] cubism_ModelOpacity("Model Opacity", Float) = 1
+        cubism_LinearForGammaAlphaPower("Linear For Gamma Alpha Power", Range(1.0, 2.2)) = 1.45
 
         // Extension Color settings.
         [PerRendererData] cubism_MultiplyColor("Multiply Color", Color) = (1.0, 1.0, 1.0, 1.0)
@@ -89,6 +90,7 @@ Shader "Live2D Cubism/Unlit In Linear For Gamma"
             sampler2D _MainTex;
             fixed4 cubism_MultiplyColor;
             fixed4 cubism_ScreenColor;
+            fixed cubism_LinearForGammaAlphaPower;
 
 
             // Include Cubism specific shader variables.
@@ -157,8 +159,9 @@ Shader "Live2D Cubism/Unlit In Linear For Gamma"
 
                 OUT.rgb = CubismGammaToLinear(OUT.rgb);
 
-                // Apply Cubism alpha to color.
-                CUBISM_APPLY_ALPHA(IN, OUT);
+                OUT.rgb *= pow(saturate(OUT.a), cubism_LinearForGammaAlphaPower);
+                CUBISM_APPLY_MASK(IN, OUT);
+                OUT *= cubism_ModelOpacity;
 
 
                 return OUT;
