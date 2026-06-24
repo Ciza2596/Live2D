@@ -157,9 +157,8 @@ Shader "Live2D Cubism/Unlit In Linear For Gamma"
 
                 fixed4 OUT = textureColor * vertexColor;
 
-                OUT.rgb = CubismGammaToLinear(OUT.rgb);
-
                 OUT.rgb *= pow(saturate(OUT.a), cubism_LinearForGammaAlphaPower);
+                OUT.rgb = CubismGammaToLinear(OUT.rgb);
                 CUBISM_APPLY_MASK(IN, OUT);
                 OUT *= cubism_ModelOpacity;
 
