@@ -155,10 +155,10 @@ Shader "Live2D Cubism/Unlit In Linear For Gamma"
 
                 fixed4 OUT = textureColor * vertexColor;
 
+                OUT.rgb = CubismGammaToLinear(OUT.rgb);
+
                 // Apply Cubism alpha to color.
                 CUBISM_APPLY_ALPHA(IN, OUT);
-
-                OUT.rgb = CubismGammaToLinear(OUT.rgb);
 
 
                 return OUT;
