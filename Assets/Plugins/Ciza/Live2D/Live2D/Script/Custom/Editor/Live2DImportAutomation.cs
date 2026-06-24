@@ -199,13 +199,12 @@ namespace Live2D.Cubism.Editor
 				AssetDatabase.CreateFolder("Assets", "Resources");
 			}
 
-			AssetDatabase.CreateFolder(ResourcesDirectory, "Live2D");
+			if (!AssetDatabase.IsValidFolder(Live2DResourcesDirectory))
+			{
+				AssetDatabase.CreateFolder(ResourcesDirectory, "Live2D");
+			}
 
-			var projectRoot = Directory.GetCurrentDirectory();
-			var sourceRoot = Path.Combine(projectRoot, templateDirectory);
-			var targetRoot = Path.Combine(projectRoot, Live2DResourcesDirectory);
-
-			CopyTemplateContents(sourceRoot, targetRoot);
+			CopyTemplateContents(templateDirectory, Live2DResourcesDirectory);
 
 			AssetDatabase.Refresh();
 			Debug.Log("Live2DImportAutomation : Created " + Live2DResourcesDirectory + " from template.");
@@ -278,29 +277,37 @@ namespace Live2D.Cubism.Editor
 
 		private static void CopyTemplateContents(string sourceRoot, string targetRoot)
 		{
-			foreach (var sourcePath in Directory.GetFileSystemEntries(sourceRoot))
+			foreach (var sourceAbsolutePath in Directory.GetFileSystemEntries(ToAbsolutePath(sourceRoot)))
 			{
+				var sourcePath = ToAssetPath(sourceAbsolutePath);
+
 				if (ShouldSkipTemplateFile(sourcePath))
 				{
 					continue;
 				}
 
-				var relativePath = sourcePath.Substring(sourceRoot.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-				var targetPath = Path.Combine(targetRoot, relativePath);
+				var targetPath = targetRoot + "/" + Path.GetFileName(sourcePath);
 
-				if (Directory.Exists(sourcePath))
+				if (Directory.Exists(sourceAbsolutePath))
 				{
-					Directory.CreateDirectory(targetPath);
+					if (!AssetDatabase.IsValidFolder(targetPath))
+					{
+						AssetDatabase.CreateFolder(targetRoot, Path.GetFileName(sourcePath));
+					}
+
 					CopyTemplateContents(sourcePath, targetPath);
 					continue;
 				}
 
-				if (File.Exists(targetPath))
+				if (File.Exists(ToAbsolutePath(targetPath)))
 				{
 					continue;
 				}
 
-				FileUtil.CopyFileOrDirectory(sourcePath, targetPath);
+				if (!AssetDatabase.CopyAsset(sourcePath, targetPath))
+				{
+					Debug.LogWarning("Live2DImportAutomation : Failed to copy template asset. " + sourcePath + " -> " + targetPath);
+				}
 			}
 		}
 
@@ -308,7 +315,7 @@ namespace Live2D.Cubism.Editor
 		private static bool ShouldSkipTemplateFile(string path)
 		{
 			var fileName = Path.GetFileName(path);
-			return fileName == ".DS_Store" || fileName == ".DS_Store.meta";
+			return fileName == ".DS_Store" || fileName.EndsWith(".meta");
 		}
 
 
@@ -625,6 +632,12 @@ namespace Live2D.Cubism.Editor
 		{
 			var projectRoot = Directory.GetCurrentDirectory().Replace("\\", "/") + "/";
 			return absolutePath.Replace("\\", "/").Replace(projectRoot, "");
+		}
+
+
+		private static string ToAbsolutePath(string assetPath)
+		{
+			return Path.Combine(Directory.GetCurrentDirectory(), assetPath);
 		}
 	}
 }

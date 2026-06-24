@@ -37,7 +37,8 @@ Resources/Live2DTemplate
 - 實作會先嘗試 `Resources.Load<DefaultAsset>("Live2DTemplate")`。
 - 若資料夾本身無法直接載入，會 fallback 到 `Resources.LoadAll<Object>("Live2DTemplate")`，用其中任一資源的 `AssetDatabase.GetAssetPath()` 反推 `Resources/Live2DTemplate` 根目錄。
 - 複製時保留 template 內的資料夾結構與資源。
-- 複製時會跳過 `.DS_Store` 與 `.DS_Store.meta`。
+- 複製時使用 `AssetDatabase.CreateFolder()` 建立資料夾，並用 `AssetDatabase.CopyAsset()` 複製檔案。
+- 複製時會跳過 `.DS_Store` 與所有 `.meta` 檔，讓目標 resources 產生自己的 GUID，避免和 `Resources/Live2DTemplate` 發生 GUID conflict。
 - 若目標資源已存在，不會覆蓋使用者已存在的檔案。
 
 ## 1.1 觸發時機與避免重複執行
