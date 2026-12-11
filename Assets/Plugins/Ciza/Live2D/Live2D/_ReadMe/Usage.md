@@ -7,21 +7,6 @@ Host 專案如何透過本套件播放 Live2D Cubism 模型。Cubism SDK 本身�
 （importer、motion、expression、physics、masking、raycasting）請看官方
 「Cubism SDK for Unity」手冊，以及 `Script/Cubism/` 裡 SDK 的 `README.md` / `CHANGELOG.md`。
 
-## 目錄
-
-1. [概觀](#1-概觀)
-2. [必守規則](#2-必守規則)
-3. [Installer](#3-installer)
-4. [生命週期](#4-生命週期)
-5. [主要 API](#5-主要-api)
-6. [存讀檔](#6-存讀檔)
-7. [製作資料](#7-製作資料)
-8. [慣例](#8-慣例)
-9. [不要直接呼叫](#9-不要直接呼叫)
-10. [已知限制](#10-已知限制)
-
----
-
 ## 1. 概觀
 
 本套件內嵌 Live2D Cubism SDK for Unity **5-r.3**（`Script/Cubism/cubism-info.yml`），並加上一層
