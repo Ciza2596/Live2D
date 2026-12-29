@@ -75,3 +75,6 @@ crashlytics-build.properties
 # remove plugins
 Assets/_Other
 Assets/_Other.meta
+
+# Obsidian vault settings (editor-only, not game content)
+.obsidian/
